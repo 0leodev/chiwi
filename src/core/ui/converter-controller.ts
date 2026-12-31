@@ -51,6 +51,8 @@ interface DomRefs {
   topSymbol: HTMLElement;
   topInput: HTMLInputElement;
   topBox: HTMLElement;
+  quickAmounts: HTMLElement;
+  quickAmountButtons: NodeListOf<HTMLButtonElement>;
   clearBtn: HTMLButtonElement;
   topCopyBtn: HTMLButtonElement;
   swapBtn: HTMLButtonElement;
@@ -194,7 +196,21 @@ export class ConverterController {
       this.dom.bottomInput.value = '';
       this.activeSlot = 'top';
       this.updateClearButton();
+      this.setQuickAmountsHidden(false);
       this.dom.topInput.focus();
+    });
+
+    this.dom.quickAmountButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const amount = Number(btn.dataset.quickAmount);
+        if (!Number.isFinite(amount) || amount <= 0) return;
+        this.dom.topInput.value = String(amount);
+        this.activeSlot = 'top';
+        this.recalculate('top');
+        this.updateClearButton();
+        this.setQuickAmountsHidden(true);
+        this.dom.topInput.focus();
+      });
     });
 
     this.dom.topInput.addEventListener('input', () => {
@@ -407,6 +423,10 @@ export class ConverterController {
     targetInput.value = formatInputAmount(converted, this.translator.locale, 2);
   }
 
+  private setQuickAmountsHidden(hidden: boolean): void {
+    this.dom.quickAmounts.classList.toggle('is-hidden', hidden);
+  }
+
   private updateClearButton(): void {
     const hasValue =
       this.dom.topInput.value.trim().length > 0 ||
@@ -477,6 +497,10 @@ export class ConverterController {
     this.dom.swapBtn.setAttribute('title', this.translator.t('swapAriaLabel'));
     this.dom.clearBtn.setAttribute('aria-label', this.translator.t('clearAriaLabel'));
     this.dom.clearBtn.setAttribute('title', this.translator.t('clearAriaLabel'));
+    this.dom.quickAmounts.setAttribute(
+      'aria-label',
+      this.translator.t('quickAmountsLabel'),
+    );
     this.dom.topCopyBtn.setAttribute('aria-label', this.translator.t('copyAmountAriaLabel'));
     this.dom.topCopyBtn.setAttribute('title', this.translator.t('copyAmountAriaLabel'));
     this.dom.bottomCopyBtn.setAttribute('aria-label', this.translator.t('copyAmountAriaLabel'));
@@ -651,6 +675,8 @@ function queryDom(root: HTMLElement): DomRefs {
     topSymbol: getEl(root, '[data-el="top-symbol"]'),
     topInput: getEl<HTMLInputElement>(root, '[data-el="top-input"]'),
     topBox: getEl(root, '[data-el="top-box"]'),
+    quickAmounts: getEl(root, '[data-el="quick-amounts"]'),
+    quickAmountButtons: root.querySelectorAll<HTMLButtonElement>('[data-quick-amount]'),
     clearBtn: getEl<HTMLButtonElement>(root, '[data-el="clear-btn"]'),
     topCopyBtn: getEl<HTMLButtonElement>(root, '[data-el="top-copy-btn"]'),
     swapBtn: getEl<HTMLButtonElement>(root, '[data-el="swap-btn"]'),

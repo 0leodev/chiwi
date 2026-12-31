@@ -10,6 +10,7 @@ export interface Messages {
   readonly swapAriaLabel: string;
   readonly clearAriaLabel: string;
   readonly copyAmountAriaLabel: string;
+  readonly quickAmountsLabel: string;
   readonly copyRateAriaLabel: string;
   readonly refreshAriaLabel: string;
   readonly languageAriaLabel: string;
@@ -43,6 +44,7 @@ const ES_MESSAGES: Messages = {
   swapAriaLabel: 'Invertir dirección de conversión',
   clearAriaLabel: 'Limpiar monto',
   copyAmountAriaLabel: 'Copiar monto',
+  quickAmountsLabel: 'Montos rápidos',
   copyRateAriaLabel: 'Copiar tasa',
   refreshAriaLabel: 'Actualizar tasas del BCV',
   languageAriaLabel: 'Cambiar idioma',
@@ -76,6 +78,7 @@ const EN_MESSAGES: Messages = {
   swapAriaLabel: 'Swap conversion direction',
   clearAriaLabel: 'Clear amount',
   copyAmountAriaLabel: 'Copy amount',
+  quickAmountsLabel: 'Quick amounts',
   copyRateAriaLabel: 'Copy rate',
   refreshAriaLabel: 'Refresh BCV rates',
   languageAriaLabel: 'Switch language',
