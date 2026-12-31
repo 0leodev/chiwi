@@ -1,6 +1,7 @@
 import { I18nService } from './i18n/i18n.ts';
 import { LocalStorageLocaleStore } from './preferences/locale-store.ts';
 import { BcvTodayProvider } from './rates/bcv-today.provider.ts';
+import { OfficialBcvProvider } from './rates/bcv-official.provider.ts';
 import { DolarVzlaProvider } from './rates/dolarvzla.provider.ts';
 import { LocalStorageRateCache } from './rates/local-storage-cache.ts';
 import { ResilientRateService } from './rates/resilient-rate.service.ts';
@@ -11,7 +12,7 @@ import { ConverterController } from './ui/converter-controller.ts';
  */
 export function bootstrapConverter(root: HTMLElement): ConverterController {
   const rateService = new ResilientRateService(
-    [new BcvTodayProvider(), new DolarVzlaProvider()],
+    [new OfficialBcvProvider(), new DolarVzlaProvider(), new BcvTodayProvider()],
     new LocalStorageRateCache(),
   );
 

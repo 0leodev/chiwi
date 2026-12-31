@@ -13,6 +13,8 @@ import {
 } from '../src/core/currency/converter.ts';
 import { MESSAGES } from '../src/core/i18n/messages.ts';
 import { parseBcvTodayPayload } from '../src/core/rates/bcv-today.provider.ts';
+import { parseOfficialRatesPayload } from '../src/core/rates/bcv-official.provider.ts';
+import { parseBcvHtml } from '../api/rates.js';
 import type { RateCacheStore, RateProvider } from '../src/core/rates/contracts.ts';
 import { parseDolarVzlaPayload } from '../src/core/rates/dolarvzla.provider.ts';
 import { ResilientRateService } from '../src/core/rates/resilient-rate.service.ts';
@@ -81,7 +83,7 @@ test('parseBcvTodayPayload parses all 5 official currencies plus future keys', (
   assert.equal(snapshot.rates.CHF, 1080.12);
 });
 
-test('parseDolarVzlaPayload prefers entry matching today date', () => {
+test('parseDolarVzlaPayload picks the latest published entry even with a future effective date', () => {
   const snapshot = parseDolarVzlaPayload(
     {
       current: { date: '2027-01-04', usd: 950.7704, eur: 1009.7181 },
@@ -90,10 +92,47 @@ test('parseDolarVzlaPayload prefers entry matching today date', () => {
     '2026-12-30',
   );
 
-  assert.equal(snapshot.effectiveDate, '2026-12-30');
-  assert.equal(snapshot.rates.USD, 950.6469);
-  assert.equal(snapshot.rates.EUR, 1014.4258);
+  assert.equal(snapshot.effectiveDate, '2027-01-04');
+  assert.equal(snapshot.rates.USD, 950.7704);
+  assert.equal(snapshot.rates.EUR, 1009.7181);
   assert.equal(snapshot.isPartial, true);
+});
+
+test('parseOfficialRatesPayload parses the official proxy snapshot', () => {
+  const snapshot = parseOfficialRatesPayload({
+    rates: { USD: 950.7704, EUR: 1009.7181648, CNY: 142.7218878, TRY: 18.39094707, RUB: 11.40422694 },
+    effectiveDate: '2027-01-04',
+    updatedAt: '2026-12-31T00:16:23.000Z',
+    source: 'bcv.org.ve',
+    isPartial: false,
+  });
+
+  assert.equal(snapshot.source, 'bcv.org.ve');
+  assert.equal(snapshot.effectiveDate, '2027-01-04');
+  assert.equal(snapshot.rates.USD, 950.7704);
+  assert.equal(Object.keys(snapshot.rates).length, 5);
+  assert.equal(snapshot.isPartial, false);
+});
+
+test('parseBcvHtml extracts official BCV currencies and Fecha Valor', () => {
+  const html = `
+    <div id="euro"><div><strong class="strong-tb">1.009,71816480</strong></div></div>
+    <div id="dolar"><div><strong class="strong-tb">950,77040000</strong></div></div>
+    <div id="yuan"><div><strong class="strong-tb">142,72188780</strong></div></div>
+    <div id="lira"><div><strong class="strong-tb">18,39094707</strong></div></div>
+    <div id="rublo"><div><strong class="strong-tb">11,40422694</strong></div></div>
+    <span content="2027-01-04T00:00:00-04:00" class="date-display-single">Lunes</span>
+  `;
+  const snapshot = parseBcvHtml(html, new Date('2026-12-31T00:00:00Z'));
+
+  assert.equal(snapshot.source, 'bcv.org.ve');
+  assert.equal(snapshot.effectiveDate, '2027-01-04');
+  assert.equal(snapshot.rates.USD, 950.7704);
+  assert.equal(snapshot.rates.EUR, 1009.7181648);
+  assert.equal(snapshot.rates.CNY, 142.7218878);
+  assert.equal(snapshot.rates.TRY, 18.39094707);
+  assert.equal(snapshot.rates.RUB, 11.40422694);
+  assert.equal(snapshot.isPartial, false);
 });
 
 test('ResilientRateService falls back across providers and cache (LSP + DIP)', async () => {

@@ -16,8 +16,9 @@ export const DOLARVZLA_ENDPOINT = 'https://rates.dolarvzla.com/bcv/current.json'
 
 /**
  * Fallback rate provider backed by rates.dolarvzla.com.
- * Provides USD and EUR; selects the entry matching today's local date when available,
- * otherwise falls back to `current`.
+ * Provides USD and EUR and returns the latest published BCV entry (BCV
+ * publishes rates with a future effective date, so the newest dated entry is
+ * the latest publication even when its date is after today).
  */
 export class DolarVzlaProvider implements RateProvider {
   readonly id = 'rates.dolarvzla.com';
@@ -47,13 +48,16 @@ export function parseDolarVzlaPayload(
   todayIso: string,
   source = 'rates.dolarvzla.com',
 ): ExchangeRatesSnapshot {
-  // Prefer the entry matching today's date (dolarvzla sometimes preloads the next business day in `current`).
+  const current = payload.current;
+  const previous = payload.previous;
+  const currentDate = typeof current?.date === 'string' ? current.date : '';
+  const previousDate = typeof previous?.date === 'string' ? previous.date : '';
   const candidate =
-    payload.previous?.date === todayIso
-      ? payload.previous
-      : payload.current?.date === todayIso
-        ? payload.current
-        : payload.current ?? payload.previous;
+    current && previous
+      ? currentDate >= previousDate
+        ? current
+        : previous
+      : current ?? previous;
 
   if (!candidate) {
     throw new Error('dolarvzla returned no rate entries');
