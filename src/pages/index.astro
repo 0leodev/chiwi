@@ -52,52 +52,45 @@ const t = MESSAGES[DEFAULT_LOCALE];
 
     <!-- Main Card -->
     <section class="converter-card enter" style="--enter-delay: 55ms">
-      <!-- Single full-width blue currency dropdown -->
-      <div class="currency-dropdown" data-el="dropdown">
-        <button
-          type="button"
-          class="dropdown-trigger"
-          data-el="dropdown-trigger"
-          aria-haspopup="listbox"
-          aria-expanded="false"
-          aria-label={t.currencySelectorLabel}
-        >
-          <span class="dropdown-current">
-            <span class="dropdown-flag" data-el="dropdown-flag" aria-hidden="true">🇺🇸</span>
-            <span class="dropdown-code" data-el="dropdown-code">USD</span>
-            <span class="dropdown-name" data-el="dropdown-name">Dólar estadounidense</span>
-          </span>
-          <span class="dropdown-chevron" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path
-                d="m6 9 6 6 6-6"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-        </button>
-
-        <div
-          class="dropdown-menu"
-          role="listbox"
-          aria-label={t.currencySelectorLabel}
-          aria-hidden="true"
-          data-el="dropdown-menu"
-        ></div>
-      </div>
-
       <!-- Bidirectional Converter -->
       <div class="converter-stack">
         <div class="amount-box" data-el="top-box">
-          <div class="amount-box-top">
-            <span class="currency-badge">
-              <span class="currency-flag" data-el="top-flag" aria-hidden="true">🇺🇸</span>
-              <span class="currency-code" data-el="top-code">USD</span>
-              <span class="currency-short" data-el="top-label">Dólares</span>
-            </span>
+          <div class="amount-box-top" data-el="top-box-top">
+            <div class="currency-dropdown" data-el="dropdown">
+              <button
+                type="button"
+                class="dropdown-trigger"
+                data-el="dropdown-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-label={t.currencySelectorLabel}
+              >
+                <span class="dropdown-current">
+                  <span class="dropdown-flag" data-el="dropdown-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="dropdown-code" data-el="dropdown-code">USD</span>
+                  <span class="dropdown-name" data-el="dropdown-name">Dólares</span>
+                </span>
+                <span class="dropdown-chevron" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m6 9 6 6 6-6"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                class="dropdown-menu"
+                role="listbox"
+                aria-label={t.currencySelectorLabel}
+                aria-hidden="true"
+                data-el="dropdown-menu"
+              ></div>
+            </div>
             <div class="amount-box-actions">
               <div
                 class="quick-amounts"
@@ -198,11 +191,11 @@ const t = MESSAGES[DEFAULT_LOCALE];
         </button>
 
         <div class="amount-box" data-el="bottom-box">
-          <div class="amount-box-top">
-            <span class="currency-badge">
-              <span class="currency-flag" data-el="bottom-flag" aria-hidden="true">🇻🇪</span>
-              <span class="currency-code" data-el="bottom-code">VES</span>
-              <span class="currency-short" data-el="bottom-label">Bolívares</span>
+          <div class="amount-box-top" data-el="bottom-box-top">
+            <span class="currency-badge" data-el="ves-badge">
+              <span class="currency-flag" aria-hidden="true">🇻🇪</span>
+              <span class="currency-code">VES</span>
+              <span class="currency-short" data-el="ves-label">Bolívares</span>
             </span>
             <button
               type="button"

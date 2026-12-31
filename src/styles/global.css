@@ -256,6 +256,8 @@ body {
 
 /* Main Card */
 .converter-card {
+  position: relative;
+  z-index: 2;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -270,27 +272,26 @@ body {
   gap: clamp(12px, 2vw, 16px);
 }
 
-/* Full-width blue animated currency dropdown */
+/* Inline currency dropdown acting as the coin title */
 .currency-dropdown {
-  position: relative;
-  width: 100%;
-  z-index: 10;
+  position: static;
+  min-width: 0;
 }
 
 .dropdown-trigger {
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  padding: 13px 15px;
-  border-radius: var(--radius-lg);
+  max-width: 100%;
+  min-height: 46px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 14px;
   border: 1px solid var(--blue-border);
   background: var(--blue-bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
     background 160ms var(--ease-out),
     border-color 160ms var(--ease-out),
@@ -323,27 +324,27 @@ body {
 .dropdown-current {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-width: 0;
 }
 
 .dropdown-flag {
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .dropdown-code {
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #f3e3d1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   flex-shrink: 0;
 }
 
 .dropdown-name {
-  font-size: 0.94rem;
-  color: rgba(243, 227, 209, 0.75);
+  font-size: 0.92rem;
+  color: rgba(243, 227, 209, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -367,6 +368,7 @@ body {
   top: calc(100% + 8px);
   left: 0;
   right: 0;
+  z-index: 20;
   padding: 6px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(201, 147, 99, 0.24);
@@ -483,6 +485,7 @@ body {
 }
 
 .amount-box {
+  position: relative;
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -493,6 +496,10 @@ body {
   transition:
     border-color 150ms var(--ease-out),
     box-shadow 150ms var(--ease-out);
+}
+
+.amount-box.is-dropdown-open {
+  z-index: 20;
 }
 
 .amount-box:hover {
@@ -509,10 +516,12 @@ body {
 }
 
 .amount-box-top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 46px;
 }
 
 .amount-box-actions {
@@ -527,6 +536,7 @@ body {
   align-items: center;
   gap: 7px;
   min-width: 0;
+  min-height: 46px;
 }
 
 .currency-flag {
@@ -638,6 +648,17 @@ body {
 
 @media (max-width: 480px) {
   .quick-amount:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .dropdown-trigger {
+    padding: 8px 11px 8px 10px;
+    gap: 8px;
+  }
+
+  .dropdown-name {
     display: none;
   }
 }
@@ -888,6 +909,8 @@ body {
 
 /* Footer */
 .app-footer {
+  position: relative;
+  z-index: 1;
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);

@@ -1,5 +1,6 @@
 import {
   DEFAULT_FOREIGN_CURRENCY,
+  VES_META,
   getCurrencyFlagEmoji,
   getCurrencyMeta,
   sortCurrencyCodes,
@@ -45,9 +46,9 @@ interface DomRefs {
   dropdownCode: HTMLElement;
   dropdownName: HTMLElement;
   dropdownMenu: HTMLElement;
-  topLabel: HTMLElement;
-  topFlag: HTMLElement;
-  topCode: HTMLElement;
+  vesBadge: HTMLElement;
+  vesLabel: HTMLElement;
+  topBoxTop: HTMLElement;
   topSymbol: HTMLElement;
   topInput: HTMLInputElement;
   topBox: HTMLElement;
@@ -56,9 +57,7 @@ interface DomRefs {
   clearBtn: HTMLButtonElement;
   topCopyBtn: HTMLButtonElement;
   swapBtn: HTMLButtonElement;
-  bottomLabel: HTMLElement;
-  bottomFlag: HTMLElement;
-  bottomCode: HTMLElement;
+  bottomBoxTop: HTMLElement;
   bottomSymbol: HTMLElement;
   bottomInput: HTMLInputElement;
   bottomBox: HTMLElement;
@@ -257,6 +256,10 @@ export class ConverterController {
     this.dom.dropdown.classList.toggle('is-open', open);
     this.dom.dropdownTrigger.setAttribute('aria-expanded', String(open));
     this.dom.dropdownMenu.setAttribute('aria-hidden', String(!open));
+
+    const isForeignTop = this.direction === 'foreign-to-ves';
+    this.dom.topBox.classList.toggle('is-dropdown-open', open && isForeignTop);
+    this.dom.bottomBox.classList.toggle('is-dropdown-open', open && !isForeignTop);
   }
 
   private focusMenuOption(code: CurrencyCode): void {
@@ -355,6 +358,7 @@ export class ConverterController {
   }
 
   private swapDirection(): void {
+    this.setDropdownOpen(false);
     this.direction =
       this.direction === 'foreign-to-ves' ? 'ves-to-foreign' : 'foreign-to-ves';
 
@@ -525,7 +529,8 @@ export class ConverterController {
     const meta = getCurrencyMeta(this.foreignCurrency);
     this.dom.dropdownFlag.textContent = getCurrencyFlagEmoji(meta.code);
     this.dom.dropdownCode.textContent = meta.code;
-    this.dom.dropdownName.textContent = meta.names[locale];
+    this.dom.dropdownName.textContent = meta.shortNames[locale];
+    this.dom.dropdownTrigger.title = meta.names[locale];
   }
 
   private renderDropdownMenu(): void {
@@ -583,17 +588,22 @@ export class ConverterController {
 
   private renderSlotHeaders(): void {
     const locale = this.translator.locale;
+    const isForeignTop = this.direction === 'foreign-to-ves';
+    const foreignContainer = isForeignTop ? this.dom.topBoxTop : this.dom.bottomBoxTop;
+    const vesContainer = isForeignTop ? this.dom.bottomBoxTop : this.dom.topBoxTop;
+
+    if (foreignContainer.firstElementChild !== this.dom.dropdown) {
+      foreignContainer.prepend(this.dom.dropdown);
+    }
+    if (vesContainer.firstElementChild !== this.dom.vesBadge) {
+      vesContainer.prepend(this.dom.vesBadge);
+    }
+
     const topMeta = getCurrencyMeta(this.getSlotCurrencyCode('top'));
     const bottomMeta = getCurrencyMeta(this.getSlotCurrencyCode('bottom'));
 
-    this.dom.topLabel.textContent = topMeta.shortNames[locale];
-    this.dom.topFlag.textContent = getCurrencyFlagEmoji(topMeta.code);
-    this.dom.topCode.textContent = topMeta.code;
+    this.dom.vesLabel.textContent = VES_META.shortNames[locale];
     this.dom.topSymbol.textContent = topMeta.symbol;
-
-    this.dom.bottomLabel.textContent = bottomMeta.shortNames[locale];
-    this.dom.bottomFlag.textContent = getCurrencyFlagEmoji(bottomMeta.code);
-    this.dom.bottomCode.textContent = bottomMeta.code;
     this.dom.bottomSymbol.textContent = bottomMeta.symbol;
   }
 
@@ -668,9 +678,9 @@ function queryDom(root: HTMLElement): DomRefs {
     dropdownCode: getEl(root, '[data-el="dropdown-code"]'),
     dropdownName: getEl(root, '[data-el="dropdown-name"]'),
     dropdownMenu: getEl(root, '[data-el="dropdown-menu"]'),
-    topLabel: getEl(root, '[data-el="top-label"]'),
-    topFlag: getEl(root, '[data-el="top-flag"]'),
-    topCode: getEl(root, '[data-el="top-code"]'),
+    vesBadge: getEl(root, '[data-el="ves-badge"]'),
+    vesLabel: getEl(root, '[data-el="ves-label"]'),
+    topBoxTop: getEl(root, '[data-el="top-box-top"]'),
     topSymbol: getEl(root, '[data-el="top-symbol"]'),
     topInput: getEl<HTMLInputElement>(root, '[data-el="top-input"]'),
     topBox: getEl(root, '[data-el="top-box"]'),
@@ -679,9 +689,7 @@ function queryDom(root: HTMLElement): DomRefs {
     clearBtn: getEl<HTMLButtonElement>(root, '[data-el="clear-btn"]'),
     topCopyBtn: getEl<HTMLButtonElement>(root, '[data-el="top-copy-btn"]'),
     swapBtn: getEl<HTMLButtonElement>(root, '[data-el="swap-btn"]'),
-    bottomLabel: getEl(root, '[data-el="bottom-label"]'),
-    bottomFlag: getEl(root, '[data-el="bottom-flag"]'),
-    bottomCode: getEl(root, '[data-el="bottom-code"]'),
+    bottomBoxTop: getEl(root, '[data-el="bottom-box-top"]'),
     bottomSymbol: getEl(root, '[data-el="bottom-symbol"]'),
     bottomInput: getEl<HTMLInputElement>(root, '[data-el="bottom-input"]'),
     bottomBox: getEl(root, '[data-el="bottom-box"]'),
