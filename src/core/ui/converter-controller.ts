@@ -333,7 +333,6 @@ export class ConverterController {
     this.renderRateLine();
     this.recalculate(this.activeSlot);
 
-    this.triggerFlash(this.dom.dropdownTrigger);
     this.triggerPulse(this.dom.topBox);
     this.triggerPulse(this.dom.bottomBox);
     this.triggerPulse(this.dom.rateValueBtn);
@@ -462,12 +461,6 @@ export class ConverterController {
     el.classList.remove('is-pulsing');
     void el.offsetWidth;
     el.classList.add('is-pulsing');
-  }
-
-  private triggerFlash(el: HTMLElement): void {
-    el.classList.remove('is-flashing');
-    void el.offsetWidth;
-    el.classList.add('is-flashing');
   }
 
   private applyTranslations(): void {
