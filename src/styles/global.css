@@ -70,15 +70,16 @@ body {
   display: none !important;
 }
 
-/* Subtle blue ambient background */
+/* Subtle Venezuelan flag ambient background (yellow, blue, red) */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(680px 420px at 50% -10%, rgba(37, 99, 235, 0.16), transparent 72%),
-    radial-gradient(480px 360px at 85% 95%, rgba(56, 189, 248, 0.06), transparent 74%);
+    radial-gradient(680px 420px at 50% -10%, rgba(252, 209, 22, 0.09), transparent 72%),
+    radial-gradient(620px 460px at 50% 45%, rgba(0, 61, 165, 0.08), transparent 74%),
+    radial-gradient(680px 420px at 50% 110%, rgba(207, 20, 43, 0.09), transparent 72%);
   opacity: 0;
   animation: fadeIn 480ms var(--ease-out) forwards;
 }
