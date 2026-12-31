@@ -186,6 +186,19 @@ body {
   letter-spacing: -0.02em;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions .github-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
 /* Language Toggle */
 .lang-toggle {
   position: relative;
