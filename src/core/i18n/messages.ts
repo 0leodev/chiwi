@@ -33,7 +33,7 @@ export interface Messages {
 }
 
 const ES_MESSAGES: Messages = {
-  pageTitle: 'Chiwi — Conversor de Bolívares',
+  pageTitle: 'Chiwi',
   pageDescription:
     'Convierte bolívares a dólares, euros, yuanes, liras y rublos con la tasa oficial del día del Banco Central de Venezuela.',
   appTitle: 'Chiwi',
@@ -66,7 +66,7 @@ const ES_MESSAGES: Messages = {
 };
 
 const EN_MESSAGES: Messages = {
-  pageTitle: 'Chiwi — Bolívar Converter',
+  pageTitle: 'Chiwi',
   pageDescription:
     'Convert Venezuelan bolívars to USD, EUR, CNY, TRY, and RUB using today’s official Central Bank of Venezuela exchange rate.',
   appTitle: 'Chiwi',
