@@ -106,7 +106,7 @@ body {
 .converter-card,
 .app-footer {
   width: 100%;
-  max-width: clamp(312px, 86vw, 560px);
+  max-width: clamp(312px, 86vw, 540px);
 }
 
 /* Fast smooth opening animation */
@@ -971,7 +971,7 @@ body {
   .app-header,
   .converter-card,
   .app-footer {
-    max-width: clamp(460px, 52vw, 560px);
+    max-width: clamp(460px, 52vw, 540px);
   }
 }
 
