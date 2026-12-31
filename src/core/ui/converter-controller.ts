@@ -446,8 +446,7 @@ export class ConverterController {
     const button = slot === 'top' ? this.dom.topCopyBtn : this.dom.bottomCopyBtn;
     const value = input.value.trim();
     if (!value) return;
-    const meta = getCurrencyMeta(this.getSlotCurrencyCode(slot));
-    const copied = await writeToClipboard(`${value} ${meta.symbol}`);
+    const copied = await writeToClipboard(value);
     if (!copied) return;
 
     button.classList.add('is-copied');
