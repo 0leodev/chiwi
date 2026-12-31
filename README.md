@@ -1,3 +1,3 @@
 # Preview
 
-<img width="1920" height="693" alt="image" src="https://github.com/user-attachments/assets/e984b7a6-e587-4715-9f0a-cb66513306f9" />
+<img width="1080" height="1120" alt="card" src="https://github.com/user-attachments/assets/8b6176d4-7df7-4ce8-ba93-b57705241314" />
