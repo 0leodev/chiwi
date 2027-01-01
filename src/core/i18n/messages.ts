@@ -74,7 +74,7 @@ const EN_MESSAGES: Messages = {
   appTitle: 'Chiwi',
   appSubtitle: 'Official converter',
   currencySelectorLabel: 'Select currency',
-  amountPlaceholder: '0.00',
+  amountPlaceholder: '0,00',
   swapAriaLabel: 'Swap conversion direction',
   clearAriaLabel: 'Clear amount',
   copyAmountAriaLabel: 'Copy amount',

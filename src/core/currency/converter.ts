@@ -55,18 +55,20 @@ export function sanitizeNumericText(raw: string): string {
   return raw.replace(/[^\d.,]/g, '');
 }
 
+const NUMBER_LOCALE = 'es-VE';
+
 /**
- * Formats a numeric value according to the active locale for display.
+ * Formats a numeric value using es-VE separators (period for thousands, comma for decimals)
+ * regardless of the active UI locale.
  */
 export function formatNumber(
   value: number,
-  locale: Locale,
+  _locale: Locale,
   minimumFractionDigits = 2,
   maximumFractionDigits = 2,
 ): string {
   if (!Number.isFinite(value)) return '0';
-  const intlLocale = locale === 'es' ? 'es-VE' : 'en-US';
-  return new Intl.NumberFormat(intlLocale, {
+  return new Intl.NumberFormat(NUMBER_LOCALE, {
     minimumFractionDigits,
     maximumFractionDigits,
   }).format(value);
@@ -79,9 +81,8 @@ export function formatInputAmount(value: number, locale: Locale, maxDecimals = 2
   if (!Number.isFinite(value) || value === 0) return '';
   const rounded = Number(value.toFixed(maxDecimals));
   if (rounded === 0) {
-    // Show extra precision for very small converted values (e.g., 1 Bs. -> 0.0011 USD).
-    const intlLocale = locale === 'es' ? 'es-VE' : 'en-US';
-    return new Intl.NumberFormat(intlLocale, {
+    // Show extra precision for very small converted values (e.g., 1 Bs. -> 0,0011 USD).
+    return new Intl.NumberFormat(NUMBER_LOCALE, {
       useGrouping: false,
       minimumFractionDigits: 2,
       maximumFractionDigits: 6,

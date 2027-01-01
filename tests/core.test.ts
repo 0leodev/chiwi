@@ -9,6 +9,7 @@ import {
   convertAmount,
   formatEffectiveDate,
   formatInputAmount,
+  formatNumber,
   parseAmountInput,
 } from '../src/core/currency/converter.ts';
 import { MESSAGES } from '../src/core/i18n/messages.ts';
@@ -42,10 +43,16 @@ test('parseAmountInput handles Spanish and English formats', () => {
   assert.equal(parseAmountInput('  '), 0);
 });
 
+test('formatNumber uses Spanish separators for both es and en', () => {
+  assert.equal(formatNumber(1234.56, 'es'), '1.234,56');
+  assert.equal(formatNumber(1234.56, 'en'), '1.234,56');
+  assert.equal(MESSAGES.en.amountPlaceholder, '0,00');
+});
+
 test('formatInputAmount preserves precision for very small converted values', () => {
   assert.equal(formatInputAmount(0, 'es'), '');
   const tiny = formatInputAmount(1 / 950.6469, 'en');
-  assert.match(tiny, /^0\.00105/);
+  assert.match(tiny, /^0,00105/);
 });
 
 test('formatEffectiveDate avoids UTC timezone rollover', () => {
